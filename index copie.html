@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Étudiant CS EPFL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────── RESET & VARIABLES ─────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0a0a0f;
+      --surface:  #12121a;
+      --border:   #1e1e2e;
+      --accent:   #e84c4c;
+      --accent2:  #f5a623;
+      --text:     #e8e6f0;
+      --muted:    #7a7894;
+      --tag-bg:   #1a1a28;
+      --font-head: 'Syne', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─────────────── NOISE OVERLAY ─────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ─────────────── SCROLLBAR ─────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ─────────────── NAV ─────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─────────────── HERO ─────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 120px 60px 60px;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,76,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: var(--font-head);
+      font-size: clamp(52px, 6vw, 88px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-name .line2 { color: var(--muted); }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #c93b3b; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--muted); transform: translateY(-2px); }
+
+    /* Hero right — terminal card */
+    .hero-terminal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--border);
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+
+    .terminal-body {
+      padding: 24px;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .t-line { display: flex; gap: 10px; }
+    .t-prompt { color: var(--accent); }
+    .t-cmd { color: var(--accent2); }
+    .t-out { color: var(--muted); padding-left: 20px; }
+    .t-key { color: #7bc8f0; }
+    .t-val { color: #a8d8a8; }
+
+    /* ─────────────── SECTION BASE ─────────────── */
+    section {
+      padding: 100px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 60px;
+    }
+
+    /* ─────────────── ABOUT ─────────────── */
+    #about { border-top: 1px solid var(--border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 400; }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover { border-color: var(--accent); }
+
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* ─────────────── SKILLS ─────────────── */
+    #skills { border-top: 1px solid var(--border); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .skill-group:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .skill-group-title {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─────────────── PROJECTS ─────────────── */
+    #projects { border-top: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+
+    .project-card.featured {
+      grid-column: span 2;
+      flex-direction: row;
+    }
+
+    .project-img {
+      background: var(--border);
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .project-card.featured .project-img {
+      width: 40%;
+      height: auto;
+    }
+
+    .project-img-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      opacity: 0.4;
+    }
+
+    .project-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, var(--surface));
+    }
+
+    .project-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .project-year {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .project-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .project-links a:hover { color: var(--text); }
+
+    .project-title {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    /* ─────────────── EXPERIENCE ─────────────── */
+    #experience { border-top: 1px solid var(--border); }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 48px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -37px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .timeline-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timeline-role {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .timeline-period {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .timeline-company {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 640px;
+    }
+
+    /* ─────────────── CONTACT ─────────────── */
+    #contact { border-top: 1px solid var(--border); text-align: center; }
+
+    #contact .section-label { justify-content: center; }
+    #contact .section-label::after { display: none; }
+
+    #contact .section-title { margin-bottom: 20px; }
+
+    .contact-sub {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      font-size: 15px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ─────────────── FOOTER ─────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ─────────────── ANIMATIONS ─────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-left { animation: fadeUp 0.7s ease both; }
+    .hero-terminal { animation: fadeUp 0.7s ease 0.15s both; }
+
+    /* ─────────────── RESPONSIVE ─────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 20px; }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 120px 24px 60px;
+        text-align: center;
+      }
+
+      #hero::after { display: none; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-cta { justify-content: center; }
+      .hero-desc { margin: 0 auto 40px; }
+
+      section { padding: 80px 24px; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { flex-direction: column; grid-column: span 1; }
+      .project-card.featured .project-img { width: 100%; height: 180px; }
+      footer { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a class="nav-logo" href="#hero">L<span>.</span>Vuilleumier</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero" style="max-width:100%; padding-top:120px;">
+    <div class="hero-left">
+      <p class="hero-eyebrow">EPFL · Computer Science</p>
+      <h1 class="hero-name">
+        Liam<br>
+        <span class="line2">Vuilleumier</span>
+      </h1>
+      <p class="hero-desc">
+        Bachelor student in Computer Science at EPFL.
+        Passionate about software, I look to build
+        projects that ally rigourness and real impact.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">see my projects</a>
+        <a href="#contact" class="btn btn-outline">Contact me</a>
+      </div>
+    </div>
+
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">~$</span><span class="t-cmd">whoami</span></div>
+        <div class="t-out">liam.vuilleumier@epfl.ch</div>
+
+        <div class="t-line" style="margin-top:8px;"><span class="t-prompt">~$</span><span class="t-cmd">cat info.json</span></div>
+        <div class="t-out"><span style="color:#888;">{</span></div>
+        <div class="t-out" style="padding-left:36px;">
+          <span class="t-key">"university"</span>: <span class="t-val">"EPFL"</span>,
+        </div>
+        <div class="t-out" style="padding-left:36px;">
+          <span class="t-key">"program"</span>: <span class="t-val">"Computer Science"</span>,
+        </div>
+        <div class="t-out" style="padding-left:36px;">
+          <span class="t-key">"year"</span>: <span class="t-val">"Bachelor 2"</span>,
+        </div>
+        <div class="t-out" style="padding-left:36px;">
+          <span class="t-key">"available"</span>: <span class="t-val">true</span>
+        </div>
+        <div class="t-out"><span style="color:#888;">}</span></div>
+
+        <div class="t-line" style="margin-top:8px;"><span class="t-prompt">~$</span><span class="t-cmd">_</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <p class="section-label">01 — about</p>
+    <h2 class="section-title">who am I ?</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          My name is <strong>Liam Vuilleumier</strong>, student at second year in Bachelor
+         in Computer Science at'<strong>EPFL</strong>, at Lausanne.
+        </p>
+        <p>
+          My prediction domain is Analysis, software construction and algorithms. I like 
+          to resolve complex problem and to transform idea into functional project. Outside 
+          of code, I'm passionate about sport, more specifically musculation. 
+        </p>
+        <p>
+          I'm actually looking for an  <strong>internship</strong>
+          , ideally for summer 2027.
+        </p>
+        <div style="margin-top: 32px;">
+          <a href="#" class="btn btn-outline">Download my CV →</a>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">5.08</div>
+          <div class="stat-label">GPA (out of 6.0)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills">
+    <p class="section-label">02 — Skills</p>
+    <h2 class="section-title">Stack technique</h2>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <div class="skill-group-title">Langages</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">C</span>
+          <span class="tag">Scala</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">RISC-V</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Frameworks & Libs</div>
+        <div class="skill-tags">
+          <span class="tag">PyTorch</span>
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">JavaFx</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Tools & Infrastructure</div>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">Vscode</span>
+          <span class="tag">JetBrains</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Domain</div>
+        <div class="skill-tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Computer System</span>
+          <span class="tag">Algorithm</span>
+          <!-- ... -->
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Language</div>
+        <div class="skill-tags">
+          <span class="tag">Français — natif</span>
+          <span class="tag">English — B2</span>
+          <span class="tag">Deutch - B1</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Soft skills</div>
+        <div class="skill-tags">
+          <span class="tag">Team working</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Autonomy</span>
+          <!-- ... -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <p class="section-label">03 — Builds</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+        <!-- Rechor-->
+        <div class="project-card featured">
+        <div class="project-img" style="background: linear-gradient(135deg, #0a0f1a 0%, #101828 100%);">
+        <div class="project-img-inner" style="font-size:56px; opacity:0.6;">🚄</div>
+        <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+        <div class="project-meta">
+        <span class="project-year">2025</span>
+        </div>
+        <h3 class="project-title">ReChor — Swiss Train Journey Planner</h3>
+        <p class="project-desc">
+            A desktop application inspired by the CFF/SBB journey planner, built in Java with a JavaFX interface.
+            Enter a departure and arrival station, and ReChor computes the fastest itinerary across the Swiss rail
+            network — displaying transfers, departure times, platform numbers, and total travel duration.
+            Developed as part of the PPOO course at EPFL, with a focus on object-oriented design patterns,
+            graph traversal algorithms for pathfinding, and clean separation between the data model and the UI layer.
+        </p>
+        <div class="skill-tags">
+            <span class="tag">Java</span>
+            <span class="tag">JavaFX</span>
+            <span class="tag">Graph algorithms</span>
+            <span class="tag">OOP</span>
+            <span class="tag">EPFL PPOO</span>
+        </div>
+    </div>
+    </div>
+
+
+       <!-- VectoC — featured -->
+      <div class="project-card">
+        <div class="project-img">
+          <div class="project-img-inner" style="font-size:56px; opacity:0.6;">🗄️</div>
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-year">2026</span>
+            <div class="project-links">
+              <a href="https://github.com/Lvuilleum/VectoC">GitHub →</a>
+            </div>
+          </div>
+          <h3 class="project-title">VectoC — Minimalist Vector Database</h3>
+          <p class="project-desc">
+            A high-performance semantic search engine built from scratch in C, with a Python AI layer on top.
+            Implements K-NN search using Euclidean distance over 384-dimensional vectors, with a custom TCP protocol
+            handling multi-client connections and packet fragmentation. The C storage engine uses direct POSIX syscalls
+            (<code style="color:var(--accent2); font-size:12px;">open, lseek, fsync</code>) for crash-safe persistence.
+            Benchmarked at ~500,000 vector comparisons/sec on 10,000 vectors, with end-to-end latency of ~23ms
+            including Python embedding inference via <code style="color:var(--accent2); font-size:12px;">sentence-transformers</code>.
+          </p>
+          <div class="skill-tags">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">TCP/Sockets</span>
+            <span class="tag">sentence-transformers</span>
+            <span class="tag">K-NN</span>
+            <span class="tag">POSIX</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- DepenSight -->
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, #0f1a12 0%, #1a2812 100%);">
+          <div class="project-img-inner" style="font-size:52px; opacity:0.6;">🕸️</div>
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-year">2026</span>
+            <div class="project-links">
+              <a href="#">GitHub →</a>
+            </div>
+          </div>
+          <h3 class="project-title">DepenSight — Dependency Radar</h3>
+          <p class="project-desc">
+            A Python static analysis tool that maps a codebase's import graph and surfaces architectural risks.
+            Uses the <code style="color:var(--accent2); font-size:12px;">ast</code> module to parse imports without executing code,
+            then runs graph algorithms (PageRank, Betweenness Centrality) via NetworkX to score each module's
+            criticality. Detects circular dependencies, orphaned files, and bottleneck modules.
+            Renders an interactive physics-based HTML graph via Pyvis — hover any node to see its risk score
+            and blast radius.
+          </p>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">NetworkX</span>
+            <span class="tag">Pyvis</span>
+            <span class="tag">AST</span>
+            <span class="tag">Graph Theory</span>
+            <span class="tag">PageRank</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Dou Dizhu -->
+      <div class="project-card">
+        <div class="project-img" style="background: linear-gradient(135deg, #1a0f0f 0%, #281212 100%);">
+          <div class="project-img-inner" style="font-size:52px; opacity:0.6;">🃏</div>
+          <div class="project-img-overlay"></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-year">2026</span>
+            <div class="project-links">
+              <a href="https://cs214-apps.epfl.ch/app/ul2025app25" target="_blank">Live Demo →</a>
+            </div>
+          </div>
+          <h3 class="project-title">Dou Dizhu — Multiplayer Card Game</h3>
+          <p class="project-desc">
+            A real-time web implementation of Dou Di Zhu, a popular three-player Chinese card game,
+            built entirely in Scala and compiled to JavaScript via Scala.js. Three players connect to a
+            shared server-managed game state, compete in a bidding phase to elect the landlord, then play
+            valid card combinations following the official rules. The server enforces turn order, validates
+            moves, manages phase transitions, and updates scores after each round.
+          </p>
+          <div class="skill-tags">
+            <span class="tag">Scala</span>
+            <span class="tag">Scala.js</span>
+            <span class="tag">Real-time</span>
+            <span class="tag">CS-214 webapp lib</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Latex documentation-->
+      <div class="project-card">
+  <div class="project-img" style="background: linear-gradient(135deg, #0f0f1a 0%, #1a1228 100%);">
+    <div class="project-img-inner" style="font-size:52px; opacity:0.6;">📐</div>
+    <div class="project-img-overlay"></div>
+  </div>
+  <div class="project-body">
+    <div class="project-meta">
+      <span class="project-year">2024 – 2026</span>
+      <div class="project-links">
+        <a href="https://github.com/Lvuilleum/Lecture-Note">GitHub →</a>
+      </div>
+    </div>
+    <h3 class="project-title">Course Notes — EPFL CS</h3>
+    <p class="project-desc">
+      Comprehensive LaTeX notes and summaries written throughout my CS degree at EPFL.
+      Covers [Analysis / Algorithms / Advanced Informations Computations and Communication].
+      Shared publicly for fellow students.
+    </p>
+    <div class="skill-tags">
+      <span class="tag">LaTeX</span>
+      <span class="tag">Analysis</span>
+      <span class="tag">Algorithms</span>
+      <!-- tes cours ici -->
+    </div>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience">
+    <p class="section-label">04 — experience</p>
+    <h2 class="section-title">Career</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <span class="timeline-role">Bachelor in Computer Science</span>
+          <span class="timeline-period">2024 — now</span>
+        </div>
+        <div class="timeline-company">EPFL · Lausanne</div>
+        <p class="timeline-desc">
+          Principle lectures : Algorithms, Computer Systems, Discrete Mathematics, Software Construction, Computer Architecture ...
+        </p>
+      </div>
+
+      <!-- Ajoute d'autres items si nécessaire -->
+
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <p class="section-label">05 — contact</p>
+    <h2 class="section-title">Let's Work Together.</h2>
+    <p class="contact-sub">
+      For a project, an internship or just to talk - Don't mind to contact me.
+    </p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:liam.vuilleumier@epfl.ch">
+        ✉ liam.vuilleumier@epfl.ch
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/liam-vuilleumier-655197383/" target="_blank">
+        in LinkedIn
+      </a>
+      <a class="contact-link" href="https://github.com/Lvuilleum" target="_blank">
+        ⌥ GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <span>© 2026 Liam Vuilleumier — EPFL Computer Science</span>
+  </footer>
+
+</body>
+</html>
